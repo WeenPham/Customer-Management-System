@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Customer Details</h1>
+    <div>
+        <a href="{{ url_for('edit_customer', id=customer.id) }}" class="btn btn-warning">Edit</a>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <ul class="nav nav-tabs card-header-tabs" id="customerTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="customer-info-tab" data-bs-toggle="tab" data-bs-target="#customer-info" type="button" role="tab">Customer Info</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="loan-info-tab" data-bs-toggle="tab" data-bs-target="#loan-info" type="button" role="tab">Loan Info</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="payment-info-tab" data-bs-toggle="tab" data-bs-target="#payment-info" type="button" role="tab">Payment Info</button>
+            </li>
+        </ul>
+    </div>
+    <div class="card-body">
+        <div class="tab-content" id="customerTabsContent">
+            <!-- Customer Info Tab -->
+            <div class="tab-pane fade show active" id="customer-info" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Tên KH</label>
+                        <p>{{ customer.ten_kh }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Giới Tính</label>
+                        <p>{{ customer.gioi_tinh }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">CMND</label>
+                        <p>{{ customer.cmnd }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Ngày Sinh</label>
+                        <p>{{ customer.ngay_sinh.strftime('%d/%m/%Y') if customer.ngay_sinh else '' }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Family Relation</label>
+                        <p>{{ customer.family_relation }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Agency</label>
+                        <p>{{ customer.agency }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Số hợp đồng</label>
+                        <p>{{ customer.so_hop_dong }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Tên công ty</label>
+                        <p>{{ customer.ten_cong_ty }}</p>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label fw-bold">Địa chỉ công ty</label>
+                        <p>{{ customer.dia_chi_cong_ty }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Địa chỉ công ty - Quận/Huyện</label>
+                        <p>{{ customer.quan_huyen }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Địa chỉ công ty - Tỉnh/TP</label>
+                        <p>{{ customer.tinh_tp }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Group</label>
+                        <p>{{ customer.group }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loan Info Tab -->
+            <div class="tab-pane fade" id="loan-info" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Loan ID</label>
+                        <p>{{ customer.loan_id }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Contract Date</label>
+                        <p>{{ customer.contract_date.strftime('%d/%m/%Y') if customer.contract_date else '' }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Current Account</label>
+                        <p>{{ customer.current_account }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">DPD Current</label>
+                        <p>{{ customer.dpd_current }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">MOB</label>
+                        <p>{{ customer.mob }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Số tiền vay</label>
+                        <p>{{ "{:,.0f}".format(customer.so_tien_vay) if customer.so_tien_vay else '' }} VND</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Số kỳ hạn vay</label>
+                        <p>{{ customer.so_ky_han_vay }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">OBS Due No</label>
+                        <p>{{ "{:,.0f}".format(customer.obs_due_no) if customer.obs_due_no else '' }} VND</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Ngày đề nghị thanh toán</label>
+                        <p>{{ customer.ngay_de_nghi_thanh_toan.strftime('%d/%m/%Y') if customer.ngay_de_nghi_thanh_toan else '' }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Số ngày trễ hạn</label>
+                        <p>{{ customer.so_ngay_tre_han }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Số tiền phải đóng hàng tháng</label>
+                        <p>{{ "{:,.0f}".format(customer.so_tien_phai_dong_hang_thang) if customer.so_tien_phai_dong_hang_thang else '' }} VND</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Assign Invalid Date</label>
+                        <p>{{ customer.assign_invalid_date.strftime('%d/%m/%Y') if customer.assign_invalid_date else '' }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Số tiền phạt phát sinh</label>
+                        <p>{{ "{:,.0f}".format(customer.so_tien_phat_phat_sinh) if customer.so_tien_phat_phat_sinh else '' }} VND</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Số tiền lãi phát sinh</label>
+                        <p>{{ "{:,.0f}".format(customer.so_tien_lai_phat_sinh) if customer.so_tien_lai_phat_sinh else '' }} VND</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Số tiền nợ gốc đã phát sinh</label>
+                        <p>{{ "{:,.0f}".format(customer.so_tien_no_goc_da_phat_sinh) if customer.so_tien_no_goc_da_phat_sinh else '' }} VND</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">POS Assign</label>
+                        <p>{{ "{:,.0f}".format(customer.pos_assign) if customer.pos_assign else '' }} VND</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Tổng số tiền thanh toán</label>
+                        <p>{{ "{:,.0f}".format(customer.tong_so_tien_thanh_toan) if customer.tong_so_tien_thanh_toan else '' }} VND</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Last Result Final</label>
+                        <p>{{ customer.last_result_final }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Info Tab -->
+            <div class="tab-pane fade" id="payment-info" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">First Paid Date</label>
+                        <p>{{ customer.first_paid_date.strftime('%d/%m/%Y') if customer.first_paid_date else '' }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Số tài khoản</label>
+                        <p>{{ customer.so_tai_khoan }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Số tiền thanh toán gần nhất</label>
+                        <p>{{ "{:,.0f}".format(customer.so_tien_thanh_toan_gan_nhat) if customer.so_tien_thanh_toan_gan_nhat else '' }} VND</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Ngày thanh toán gần nhất</label>
+                        <p>{{ customer.ngay_thanh_toan_gan_nhat.strftime('%d/%m/%Y') if customer.ngay_thanh_toan_gan_nhat else '' }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Disbursement Date</label>
+                        <p>{{ customer.disbursement_date.strftime('%d/%m/%Y') if customer.disbursement_date else '' }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">CIF</label>
+                        <p>{{ customer.cif }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Due Date Overdue</label>
+                        <p>{{ customer.due_date_overdue.strftime('%d/%m/%Y') if customer.due_date_overdue else '' }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Ngày đến hạn chu kỳ tiếp theo</label>
+                        <p>{{ customer.ngay_den_han_chu_ky_tiep_theo.strftime('%d/%m/%Y') if customer.ngay_den_han_chu_ky_tiep_theo else '' }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Số tiền phải đóng trong chu kỳ tiếp theo</label>
+                        <p>{{ "{:,.0f}".format(customer.so_tien_phai_dong_trong_chu_ky_tiep_theo) if customer.so_tien_phai_dong_trong_chu_ky_tiep_theo else '' }} VND</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Future PRIN AMT</label>
+                        <p>{{ "{:,.0f}".format(customer.future_prin_amt) if customer.future_prin_amt else '' }} VND</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Remain PRIN</label>
+                        <p>{{ "{:,.0f}".format(customer.remain_prin) if customer.remain_prin else '' }} VND</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">POS BOM</label>
+                        <p>{{ "{:,.0f}".format(customer.pos_bom) if customer.pos_bom else '' }} VND</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
